@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Thiệp 20/11 tặng cô Phương - Lớp 7A</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      background: #fff0f5;
+      padding: 20px;
+    }
+    .card {
+      width: 380px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      text-align: center;
+      position: relative;
+    }
+    .photo {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #ffb3c6;
+      margin-bottom: 14px;
+    }
+    h1 { color:#d81b60; font-size:22px; }
+    h2 { color:#555; font-size:17px; }
+    .divider {
+      width: 70px;
+      height: 3px;
+      background: linear-gradient(90deg,#ff8a80,#fdd835);
+      border-radius: 10px;
+      margin: 10px auto 18px;
+    }
+    .message {
+      text-align: justify;
+      font-size: 14px;
+      color: #444;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+    .footer {
+      margin-top: 20px;
+      color: #777;
+      font-size: 13px;
+    }
+    .audio-btn {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      width: 52px;
+      height: 52px;
+      background: #ff8a80;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      color: #fff;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.25);
+    }
+    audio { display:none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="co-phuong.jpg" class="photo" />
+    <h1>Chúc mừng Ngày Nhà giáo Việt Nam 20/11</h1>
+    <h2>Tặng cô Phương kính yêu</h2>
+    <div class="divider"></div>
+    <div class="message">
+Nhân ngày Nhà giáo Việt Nam 20/11, tập thể lớp 7A xin gửi tới cô Phương lời cảm ơn sâu sắc và những lời chúc tốt đẹp nhất.
+
+Cảm ơn cô đã luôn kiên nhẫn, tận tâm và dịu dàng đồng hành cùng chúng em trên hành trình chinh phục tri thức. Mỗi bài giảng của cô không chỉ là kiến thức, mà còn là những bài học làm người, là nguồn động lực để chúng em cố gắng tốt hơn mỗi ngày.
+
+Kính chúc cô luôn mạnh khỏe, hạnh phúc, tràn đầy nhiệt huyết và niềm vui để tiếp tục thắp sáng ước mơ cho bao thế hệ học trò.
+    </div>
+    <div class="footer">Tập thể lớp 7A kính tặng 💐</div>
+    <button class="audio-btn" id="playBtn">▶</button>
+    <audio id="bgm" src="on-thay-thay-cua-chung-em.mp3"></audio>
+  </div>
+
+<script>
+  const audio = document.getElementById("bgm");
+  const btn = document.getElementById("playBtn");
+  let isPlaying = false;
+
+  btn.addEventListener("click", () => {
+    if (!isPlaying) {
+      audio.play();
+      isPlaying = true;
+      btn.textContent = "⏸";
+    } else {
+      audio.pause();
+      isPlaying = false;
+      btn.textContent = "▶";
+    }
+  });
+
+  audio.addEventListener("ended", () => {
+    isPlaying = false;
+    btn.textContent = "▶";
+  });
+</script>
+
+</body>
+</html>
